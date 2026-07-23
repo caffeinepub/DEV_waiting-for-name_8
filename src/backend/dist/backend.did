@@ -1,0 +1,90 @@
+type InviteToken = text;
+type GroupMessage = 
+ record {
+   content: text;
+   id: text;
+   senderId: text;
+   timestamp: int;
+ };
+type GroupId = text;
+type Group = 
+ record {
+   createdAt: int;
+   id: GroupId;
+   inviteToken: InviteToken;
+   messages: vec GroupMessage;
+   name: text;
+   participants: vec text;
+ };
+type EncryptedMessage = 
+ record {
+   ciphertext: text;
+   id: text;
+   senderId: text;
+   timestamp: int;
+ };
+type ChatId = text;
+type Chat = 
+ record {
+   createdAt: int;
+   encryptedMessages: vec EncryptedMessage;
+   id: ChatId;
+   inviteToken: InviteToken;
+   linkUsed: bool;
+   participants: vec text;
+ };
+service : {
+  __Management: () -> (service {
+                         raw_rand: () -> (blob);
+                       }) query;
+  __chatMap: (ko: opt ChatId, count: opt nat) ->
+   (vec record {
+          ChatId;
+          Chat;
+        }) query;
+  __groupMap: (ko: opt GroupId, count: opt nat) ->
+   (vec record {
+          GroupId;
+          Group;
+        }) query;
+  __nextId: () -> (nat) query;
+  checkInviteToken: (inviteToken: InviteToken) -> (bool) query;
+  createChat: (username: text) -> (ChatId, InviteToken);
+  createGroup: (groupName: text, username: text) -> (GroupId, InviteToken);
+  getChatInfo: (chatId: ChatId, username: text) ->
+   (record {
+      createdAt: int;
+      messageCount: nat;
+      participants: vec text;
+    });
+  getGroupByToken: (inviteToken: InviteToken) -> (GroupId) query;
+  getGroupInfo: (groupId: GroupId) ->
+   (record {
+      createdAt: int;
+      messageCount: nat;
+      name: text;
+      participants: vec text;
+    }) query;
+  getGroupMessages: (groupId: GroupId) -> (vec GroupMessage) query;
+  getGroupMessagesRange: (groupId: GroupId, offset: nat, limit: nat) ->
+   (record {
+      messages: vec GroupMessage;
+      total: nat;
+    }) query;
+  getGroupMessagesSince: (groupId: GroupId, fromIndex: nat) ->
+   (vec GroupMessage) query;
+  getMessages: (chatId: ChatId, username: text) -> (vec EncryptedMessage);
+  getMessagesRange: (chatId: ChatId, username: text, offset: nat, limit:
+   nat) -> (record {
+              messages: vec EncryptedMessage;
+              total: nat;
+            }) query;
+  getMessagesSince: (chatId: ChatId, username: text, fromIndex: nat) ->
+   (vec EncryptedMessage) query;
+  joinChat: (inviteToken: InviteToken, username: text) -> (ChatId);
+  joinGroup: (inviteToken: InviteToken, username: text) -> (GroupId);
+  leaveChat: (chatId: ChatId, username: text) -> ();
+  leaveGroup: (groupId: GroupId, username: text) -> ();
+  sendGroupMessage: (groupId: GroupId, username: text, content: text) -> ();
+  sendMessage: (chatId: ChatId, username: text, ciphertext: text) -> ();
+}

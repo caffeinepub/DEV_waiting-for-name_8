@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "buildCommand": "[\"mops build\",\"pnpm bindgen\"]",
+  "createdAt": "2026-07-14T17:18:15.111Z",
+  "files": {
+    "caffeine.toml": "sha256:b3204815dc44168a1a6a23e9b49d6f29c3ceca76c31775a8f9612d93df659c8e",
+    "main.mo": "sha256:16059012c95c5a5f19b7f2116f8c0f1dc1b6cd158a2e2b3ac7326d9320d9fd61",
+    "system-idl/aaaaa-aa.did": "sha256:124937d8d2d4f9e19bb49231f25b8cba41c2b4aa6b4fee716e8a2a9e5de0a6d9"
+  }
+}

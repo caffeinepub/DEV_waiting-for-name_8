@@ -1,0 +1,49 @@
+// Version: 1.0.0
+type ChatId__700184757 = Text;
+type Chat__927343457 =
+  {
+    createdAt : Int;
+    encryptedMessages : [EncryptedMessage__524501952];
+    id : ChatId__700184757;
+    inviteToken : InviteToken__32156228;
+    linkUsed : Bool;
+    participants : [Text]
+  };
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type EncryptedMessage__524501952 =
+  {ciphertext : Text; id : Text; senderId : Text; timestamp : Int};
+type GroupId__647080268 = Text;
+type GroupMessage__423684362 =
+  {content : Text; id : Text; senderId : Text; timestamp : Int};
+type Group__135946080 =
+  {
+    createdAt : Int;
+    id : GroupId__647080268;
+    inviteToken : InviteToken__32156228;
+    messages : [GroupMessage__423684362];
+    name : Text;
+    participants : [Text]
+  };
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type InviteToken__32156228 = Text;
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+actor {
+  stable Management : actor {raw_rand : shared () -> async Blob};
+  stable chatMap :
+    {
+      var root : Node__1000929467<ChatId__700184757, Chat__927343457>;
+      var size : Nat__1040412405
+    };
+  stable groupMap :
+    {
+      var root : Node__1000929467<GroupId__647080268, Group__135946080>;
+      var size : Nat__1040412405
+    };
+  stable var nextId : Nat
+};
